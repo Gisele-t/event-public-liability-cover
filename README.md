@@ -1,5 +1,7 @@
 # Event public liability cover kit
 
+![Event public liability cover: a free kit for community groups](assets/social-preview.png)
+
 A free kit for community groups, arts organisations and small event organisers who need public liability insurance to hire a venue.
 
 It takes you from "the venue wants insurance" to "the venue has our certificate of currency" without needing to know insurance jargon.
