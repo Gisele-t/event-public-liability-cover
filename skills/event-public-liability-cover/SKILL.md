@@ -109,6 +109,32 @@ For each quote, record:
 3. If an unchosen quote is about to expire before you've bound, ask that broker for a short extension rather than declining.
 4. Switch off any scheduled inbox checks.
 
+## Footnote for NGOs and not-for-profits: volunteer cover
+
+Public liability covers claims from third parties, such as audience members and the venue. It usually doesn't pay for injuries to your own volunteers. Volunteers aren't employees, so workers' compensation doesn't cover them either. That gap is what **Volunteer Personal Accident** cover fills. Insurers and community schemes often recommend it alongside public liability, and some underwriters ask about volunteer duties and any personal accident cover before binding.
+
+**What it typically covers:** financial compensation for personal injury a volunteer suffers while working in an official capacity on the organisation's behalf. The main benefits are a death and capital benefit (a lump sum for death or permanent injury) and a weekly payment while the volunteer can't work.
+
+**Terms we were quoted (community scheme, annual, nil excess, up to 50 volunteers at any one time):**
+
+| Option | Death and capital benefit | Weekly payment | Annual price |
+|---|---|---|---|
+| 1 | $50,000 | $500 | $395.31 |
+| 2 | $75,000 | $750 | $526.56 |
+| 3 | $100,000 | $750 | $549.38 |
+| 4 | $100,000 | $1,000 | $623.56 |
+
+More than 50 volunteers at one time needs a higher cover level and an extra premium. A firm quote usually needs a separate volunteer application form.
+
+**Things to consider:**
+- **Do volunteers work at this event?** If none do, it can wait until an event that uses them. That was the call in our case.
+- **Who your volunteers are.** Working-age volunteers who rely on a regular income suit a higher weekly benefit. Mostly retired volunteers may need less.
+- **What they do.** Bump-in, lifting, stage work, driving and crowd roles carry more risk than front-of-house or ticketing.
+- **Duty of care still applies.** Brief volunteers, keep a list of who worked and what they did, and record any incident. Insurers ask for these.
+- **Buy it at the same time.** Adding it to the same quote lets you settle both covers in one payment.
+
+This is general information, not advice. Ask the insurer or a licensed broker what suits your volunteers.
+
 ## Email patterns that worked
 
 - **Quote request:** organisation facts, event facts, the venue's requirements word for word, the CoC deadline, and three direct questions (can you quote this limit, can you meet each clause, CoC turnaround).
