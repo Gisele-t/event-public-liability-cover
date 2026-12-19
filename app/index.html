@@ -1,0 +1,338 @@
+<title>Event insurance planner</title>
+<meta name="claude:search" content="A step-by-step planner for getting public liability insurance to hire a venue for a community event. You fill in your organisation's details, the venue's insurance requirements and the quotes you receive; it builds a timeline back from the certificate of currency deadline, flags quotes that miss a requirement, and writes ready-to-copy emails. Plain black and white with mint highlights, like a worksheet or checklist.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--mint:light-dark(#b8f5d0,#173d28);--mintink:light-dark(#0d3b22,#b8f5d0);--panel:light-dark(#f6f6f6,#161616);--red:light-dark(#b3261e,#ff8a80);--amber:light-dark(#8a5a00,#ffcf70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.hero>div{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.field{background:var(--mint);color:var(--mintink);display:flex;flex-direction:column;justify-content:center}
+.big{font:700 clamp(64px,11vw,140px)/1 "Space Grotesk",sans-serif}
+.lead{font-size:18px;max-width:60ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+nav.scroll{display:flex;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+main a{color:var(--mintink)}
+nav a:hover{background:var(--mint);color:var(--mintink)}
+.scroll{overflow-x:auto}
+section{border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:220px;font-size:14px;line-height:1.5}
+input:focus,select:focus,textarea:focus,button:focus,a:focus{outline:3px solid var(--mintink);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;padding:8px 0}
+.chk input{width:22px;min-height:22px;margin:0;flex:none}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.over{color:var(--red);border-color:var(--red)}.tag.now{background:var(--mint);color:var(--mintink);border-color:transparent}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td input,td select{margin:0;min-width:7em}
+.ok{color:var(--mintink);background:var(--mint);padding:2px 6px;border-radius:6px}
+.bad{color:var(--red);font-weight:600}.warn{color:var(--amber);font-weight:600}
+.flags{margin:0;padding-left:1.1em;font-size:14px}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button[aria-pressed=true]{background:var(--mint);color:var(--mintink);border-color:var(--mint)}
+.tabs button[aria-pressed=false]{background:transparent;color:var(--ink);border-color:var(--line)}
+footer{font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.steps li{grid-template-columns:1fr auto}.steps li .d{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="hero">
+  <div class="field">
+    <div class="big" id="hDays">–</div>
+    <div style="font-size:20px;font-weight:600" id="hLabel">days until the venue needs your certificate</div>
+    <div class="small" id="hSub" style="margin-top:8px"></div>
+  </div>
+  <div>
+    <h1>Event insurance planner</h1>
+    <p class="lead">Hiring a venue? It will ask for public liability insurance and a certificate of currency. This planner walks you from the venue contract to the certificate, one step at a time. No insurance knowledge needed.</p>
+    <p class="small mute" id="sampleNote">The fields below hold example data for a made-up choir. Replace it with yours. Your answers stay in this browser only.</p>
+    <div class="row"><button id="clearBtn" class="ghost" type="button">Clear example data</button><button id="resetBtn" class="ghost" type="button">Restore example</button></div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Steps">
+  <a href="#s1">1 Your group</a><a href="#s2">2 Venue rules</a><a href="#s3">3 Timeline</a><a href="#s4">4 Compare quotes</a><a href="#s5">5 Emails</a><a href="#s6">6 Finish</a>
+</nav>
+
+<main>
+<section id="s1" class="band"><div class="wrap">
+  <h2>1. Your group's fact sheet</h2>
+  <p class="mute">Every insurer asks the same questions. Fill them in once and the emails below use them.</p>
+  <div class="grid" id="orgGrid"></div>
+  <p class="note" style="margin-top:14px">Has any insurer ever declined you? Say so. Online forms often reject that answer automatically. That's normal: email the insurer and ask for a manual review.</p>
+</div></section>
+
+<section id="s2" class="band"><div class="wrap">
+  <h2>2. What the venue requires</h2>
+  <p class="mute">Copy these from the insurance and indemnity clauses of your hire contract, in the venue's own words.</p>
+  <div class="grid" id="venueGrid"></div>
+  <h3 style="margin-top:22px">Clauses the venue asks for</h3>
+  <p class="small mute">Untick any the venue has agreed in writing to drop. Insurers for small groups often can't offer cross liability or a waiver of subrogation, and a hold harmless that doesn't exclude the venue's own negligence puts many off. Venues often agree to drop these if you ask.</p>
+  <div id="clauseList"></div>
+</div></section>
+
+<section id="s3" class="band"><div class="wrap">
+  <h2>3. Your timeline</h2>
+  <p class="mute">Worked back from the date the venue needs your certificate. Brokers can take three weeks or more, so start early.</p>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section id="s4" class="band"><div class="wrap">
+  <h2>4. Compare quotes</h2>
+  <p class="mute">Ask three or four at once: a specialist entertainment broker, a community insurance scheme, an events broker and a general insurer. Add each quote as it arrives.</p>
+  <div class="tw"><table class="stack" id="qTable"><thead><tr><th>Insurer or broker</th><th>Total price ($)</th><th>Limit ($M)</th><th>Limit basis</th><th>Excess ($)</th><th>Valid until</th><th>Can do cross liability</th><th>Can waive subrogation</th><th>Can note the venue</th><th>Check</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button id="addQ" type="button">Add a quote</button></div>
+  <p class="note" style="margin-top:14px"><b>Per occurrence, any one claim or aggregate?</b> An aggregate limit caps all claims in the year combined. On a new policy where this show is the first event, the full amount is available for it. The certificate may still say "aggregate" while your contract says "per occurrence", so ask the insurer how the limit will appear before you pay.</p>
+</div></section>
+
+<section id="s5" class="band"><div class="wrap">
+  <h2>5. Ready-to-copy emails</h2>
+  <p class="mute">Built from your answers above. Read each one, edit it, then send it from your own email.</p>
+  <div class="tabs" id="tabs"></div>
+  <textarea id="emailBox" aria-label="Email text"></textarea>
+  <div class="row" style="margin-top:10px"><button id="copyBtn" type="button">Copy email</button><span id="copyMsg" class="small mute" aria-live="polite"></span></div>
+</div></section>
+
+<section id="s6" class="band"><div class="wrap">
+  <h2>6. Finish line</h2>
+  <div id="finish"></div>
+  <p class="note" style="margin-top:14px">Decline the other quotes only after your chosen policy is paid and confirmed. If a quote is about to expire before then, ask that broker for a short extension instead.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap mute">
+  <p>This planner is general information and a checklist, not insurance advice. Confirm cover, limits and wording with the insurer or a licensed broker before you buy.</p>
+</div></footer>
+
+<script>
+{
+const KEY='eventInsPlanner.v1';
+const iso=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>d?d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const orgFields=[['org','Organisation name'],['abn','ABN'],['structure','Structure (e.g. incorporated association)'],['address','Registered address'],['charity','Charity / not-for-profit status'],['gst','GST registered?'],['members','Members'],['volunteers','Volunteers'],['staff','Paid employees'],['turnover','Estimated annual turnover ($)'],['events','Events per year'],['audience','Typical audience size'],['activities','What you do, in one line'],['history','Insurance history (claims, declines)'],['contact','Your name and role'],['phone','Your phone'],['email','Your email']];
+const venueFields=[['venue','Venue name'],['booking','Booking number'],['eventName','Event name'],['eventDate','Event date','date'],['capacity','Audience capacity'],['limit','Required limit ($M)','number'],['basis','Required limit basis','sel',['per occurrence','any one claim','aggregate']],['cocDays','Certificate needed how many days before the event?','number'],['venueContact','Venue contact name']];
+const clauses=[['noted','Venue noted on the policy as an interested party'],['cross','Cross liability clause'],['waiver','Waiver of subrogation in favour of the venue'],['hold','Full hold harmless / indemnity with no exclusion for the venue\'s own negligence'],['wc','Workers\' compensation (ask for a waiver if you have no employees)']];
+
+const ex=()=>{const t=today();return{
+org:{org:'Riverside Community Choir Inc.',abn:'00 000 000 000',structure:'Incorporated association',address:'1 Example St, Parramatta NSW 2150',charity:'Not-for-profit, registered with the ACNC',gst:'No',members:'24',volunteers:'4',staff:'0',turnover:'45000',events:'4',audience:'300 to 600',activities:'Community choir presenting concerts in hired halls',history:'No claims. No insurer has declined us.',contact:'Sam Lee, Secretary',phone:'0400 555 555',email:'secretary@example.org'},
+venue:{venue:'Town Hall Concert Room',booking:'12345',eventName:'Winter Songs Concert',eventDate:iso(add(t,80)),capacity:'600',limit:'20',basis:'per occurrence',cocDays:'7',venueContact:'Alex'},
+clauses:{noted:true,cross:true,waiver:true,hold:true,wc:false},
+quotes:[{n:'Community insurance scheme',p:'1085',l:'20',b:'aggregate',e:'500',v:iso(add(t,180)),cross:'no',waiver:'no',noted:'yes'},{n:'Entertainment broker',p:'2970',l:'20',b:'per occurrence',e:'1000',v:iso(add(t,14)),cross:'yes',waiver:'yes',noted:'yes'},{n:'Events broker',p:'6345',l:'20',b:'any one claim',e:'5000',v:iso(add(t,30)),cross:'yes',waiver:'no',noted:'yes'}],
+done:{},sample:true}};
+const blank=()=>({org:{},venue:{limit:'20',basis:'per occurrence',cocDays:'7'},clauses:{noted:false,cross:false,waiver:false,hold:false,wc:false},quotes:[],done:{},sample:false});
+
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.org)S=ex();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const fieldHTML=(grp,[k,label,type,opts])=>{const v=esc(S[grp][k]);const id=grp+'_'+k;
+ if(type==='sel')return `<label for="${id}">${esc(label)}<select id="${id}" data-g="${grp}" data-k="${k}">${opts.map(o=>`<option${S[grp][k]===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+ return `<label for="${id}">${esc(label)}<input id="${id}" data-g="${grp}" data-k="${k}" type="${type||'text'}" value="${v}"></label>`};
+
+function renderForms(){
+ document.getElementById('orgGrid').innerHTML=orgFields.map(f=>fieldHTML('org',f)).join('');
+ document.getElementById('venueGrid').innerHTML=venueFields.map(f=>fieldHTML('venue',f)).join('');
+ document.getElementById('clauseList').innerHTML=clauses.map(([k,l])=>`<label class="chk" for="cl_${k}"><input type="checkbox" id="cl_${k}" data-c="${k}"${S.clauses[k]?' checked':''}>${esc(l)}</label>`).join('');
+ document.getElementById('sampleNote').hidden=!S.sample;
+}
+
+function deadline(){const e=parse(S.venue.eventDate);if(!e)return null;return add(e,-(Number(S.venue.cocDays)||7))}
+
+function renderTimeline(){
+ const dl=deadline(),t=today();
+ const hd=document.getElementById('hDays'),hl=document.getElementById('hLabel'),hs=document.getElementById('hSub');
+ if(!dl){hd.textContent='–';hl.textContent='Add your event date in step 2';hs.textContent='';document.getElementById('steps').innerHTML='';return}
+ const days=Math.round((dl-t)/864e5);
+ hd.textContent=days<0?'0':days;hl.textContent=days<0?'Certificate deadline has passed':'days until the venue needs your certificate';
+ hs.textContent='Certificate due '+fmt(dl)+(S.venue.eventName?' for '+S.venue.eventName:'');
+ const items=[[add(dl,-70),'Build your fact sheet and read the venue contract','s1'],[add(dl,-63),'Ask the venue to drop clauses insurers refuse, in writing','s2'],[add(dl,-63),'Send quote requests to 3 or 4 insurers or brokers','s5'],[add(dl,-49),'Follow up anyone who hasn\'t quoted (repeat every 5 business days)','s5'],[add(dl,-28),'Compare quotes against the venue rules','s4'],[add(dl,-14),'Settle open questions in writing, then choose','s4'],[add(dl,-10),'Pay and get the policy schedule and certificate','s6'],[dl,'Send the certificate to the venue','s6']];
+ document.getElementById('steps').innerHTML=items.map(([d,txt,s],i)=>{const done=S.done['t'+i];const late=!done&&d<t;const now=!done&&!late&&(d-t)/864e5<=7;
+  return `<li><span class="d small">${fmt(d)}</span><label class="chk" for="t${i}" style="padding:0"><input type="checkbox" id="t${i}" data-t="t${i}"${done?' checked':''}><span${done?' class="mute" style="text-decoration:line-through"':''}>${esc(txt)} <a href="#${s}" class="small">go</a></span></label><span class="tag${late?' over':now?' now':''}">${done?'Done':late?'Overdue':now?'This week':'Upcoming'}</span></li>`}).join('');
+}
+
+function checkQuote(q){
+ const f=[],need=Number(S.venue.limit)||0,lim=Number(q.l)||0;
+ if(lim&&need&&lim<need)f.push(['bad',`Limit $${lim}M is below the $${need}M required`]);
+ if(q.b!==S.venue.basis){f.push(['warn',q.b==='aggregate'?'Aggregate limit: ask how the certificate will word it':`Limit is "${q.b}", venue asks for "${S.venue.basis}"`])}
+ [['cross','cross liability'],['waiver','a waiver of subrogation'],['noted','noting the venue']].forEach(([k,l])=>{if(S.clauses[k]&&q[k]==='no')f.push(['bad',`Venue requires ${l}`]);if(S.clauses[k]&&q[k]==='ask')f.push(['warn',`Confirm ${l}`])});
+ const v=parse(q.v),dl=deadline();
+ if(v&&v<today())f.push(['bad','Quote has expired']);else if(v&&dl&&v<add(dl,-10))f.push(['warn','Expires before you need to pay: ask for an extension']);
+ return f};
+
+function renderQuotes(){
+ const act=document.activeElement&&document.activeElement.id;
+ const prices=S.quotes.map(q=>Number(q.p)).filter(Boolean),min=Math.min(...prices);
+ const yn=(i,k,val)=>`<select id="q${i}_FFF" data-q="${i}" data-f="${k}" aria-label="${k}">${['yes','no','ask'].map(o=>`<option${val===o?' selected':''}>${o}</option>`).join('')}</select>`;
+ document.querySelector('#qTable tbody').innerHTML=S.quotes.length?S.quotes.map((q,i)=>{const f=checkQuote(q);
+  return `<tr><td><input id="q${i}_n" data-q="${i}" data-f="n" value="${esc(q.n)}" aria-label="Insurer"></td><td><input id="q${i}_p" data-q="${i}" data-f="p" type="number" value="${esc(q.p)}" aria-label="Price">${Number(q.p)===min&&prices.length>1?'<span class="ok small">Cheapest</span>':''}</td><td><input id="q${i}_l" data-q="${i}" data-f="l" type="number" value="${esc(q.l)}" aria-label="Limit"></td><td><select id="q${i}_b" data-q="${i}" data-f="b" aria-label="Basis">${['per occurrence','any one claim','aggregate'].map(o=>`<option${q.b===o?' selected':''}>${o}</option>`).join('')}</select></td><td><input id="q${i}_e" data-q="${i}" data-f="e" type="number" value="${esc(q.e)}" aria-label="Excess"></td><td><input id="q${i}_v" data-q="${i}" data-f="v" type="date" value="${esc(q.v)}" aria-label="Valid until"></td><td>${yn(i,'cross',q.cross)}</td><td>${yn(i,'waiver',q.waiver)}</td><td>${yn(i,'noted',q.noted)}</td><td>${f.length?`<ul class="flags">${f.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')}</ul>`:'<span class="ok">Meets the venue rules</span>'}</td><td><button class="ghost" data-del="${i}" type="button" aria-label="Remove quote">Remove</button></td></tr>`}).join(''):'<tr><td colspan="11" class="mute">No quotes yet. Add one when it arrives.</td></tr>';
+ if(act){const el=document.getElementById(act);if(el&&el.closest('#qTable'))el.focus()}
+}
+
+const emails={
+ 'Quote request':()=>{const o=S.org,v=S.venue,req=clauses.filter(([k])=>S.clauses[k]).map(([,l])=>'- '+l);return `Subject: Quote request: $${v.limit}M public liability for ${o.org||'our organisation'}
+
+Hi,
+
+We'd like a quote for public liability insurance with a $${v.limit} million limit (${v.basis}).
+
+About us
+- ${o.org}, ABN ${o.abn}, ${o.structure}
+- ${o.charity}. GST registered: ${o.gst}
+- ${o.activities}
+- About ${o.events} events a year, typical audience ${o.audience}
+- Members: ${o.members}. Volunteers: ${o.volunteers}. Paid employees: ${o.staff}
+- Estimated annual turnover: $${o.turnover}
+- Insurance history: ${o.history}
+
+Our next event: ${v.eventName} at ${v.venue} on ${fmt(parse(v.eventDate))} (capacity ${v.capacity}).
+
+The venue requires:
+- Public liability of at least $${v.limit} million ${v.basis}
+- A certificate of currency by ${fmt(deadline())}
+${req.join('\n')}
+
+Could you please let me know:
+1. Whether you can quote this limit.
+2. Whether you can meet each venue requirement above.
+3. How quickly you can issue a certificate of currency once we accept.
+
+Kind regards,
+${o.contact}
+${o.org}
+${o.phone}`},
+ 'Ask the venue to drop clauses':()=>{const o=S.org,v=S.venue,drop=clauses.filter(([k])=>S.clauses[k]&&k!=='noted').map(([,l])=>'- '+l);return `Subject: Booking ${v.booking}: insurance clauses
+
+Hi ${v.venueContact},
+
+We're arranging public liability insurance for ${v.eventName} (booking ${v.booking}). The insurers that cover groups like ours can't offer some of the contract's insurance terms:
+${drop.join('\n')||'- (tick the clauses in step 2)'}
+
+Would the venue agree, for our booking, to:
+1. Accept public liability of $${v.limit} million ${v.basis} with a reputable insurer, with the certificate of currency ${v.cocDays} days before the event.
+2. Drop the clauses above.
+3. Use an indemnity that covers claims arising from our event, except to the extent caused by the venue's own negligence.
+
+A short written confirmation for this booking would let us finalise cover quickly.
+
+Kind regards,
+${o.contact}
+${o.org}
+${o.phone}`},
+ 'Follow-up nudge':()=>{const o=S.org;return `Subject: Following up: public liability quote for ${o.org}
+
+Hi,
+
+I'm following up on my quote request of [date]. Our reference is [reference number].
+
+The venue needs our certificate of currency by ${fmt(deadline())}, and we're deciding on cover by [decision date]. Could you let me know when we can expect the quote?
+
+Happy to talk on ${o.phone} if that's quicker.
+
+Kind regards,
+${o.contact}
+${o.org}`},
+ 'Questions before paying':()=>{const o=S.org,v=S.venue;return `Subject: Questions before we accept quote [quote number]
+
+Hi,
+
+Thank you for the quote. Before we pay, could you please confirm:
+
+1. Limit basis. The venue requires $${v.limit} million ${v.basis}. How will the limit appear on the certificate of currency?
+2. Excess. What excess applies?
+3. Exclusions. Does the policy exclude anything that applies to our event (performers, audience size, contractors)?
+4. Venue requirements. Can the certificate show the items the venue asked for?
+
+Once we hear from you, we'll pay online.
+
+Kind regards,
+${o.contact}
+${o.org}
+${o.phone}`},
+ 'Polite decline':()=>{const o=S.org;return `Subject: Re: public liability quote
+
+Hi,
+
+Thank you for your time and patience with our quote.
+
+After comparing our options, we've decided to go with another provider this time, so we'll pass on the quote. We'd be glad to work with you on future events.
+
+Kind regards,
+${o.contact}
+${o.org}
+
+(Send this only after your chosen policy is paid and confirmed.)`},
+ 'Certificate to the venue':()=>{const o=S.org,v=S.venue;return `Subject: Booking ${v.booking}: certificate of currency
+
+Hi ${v.venueContact},
+
+Please find attached our certificate of currency for public liability insurance ($${v.limit} million) for ${v.eventName} on ${fmt(parse(v.eventDate))}.
+
+Please let me know if you need anything else.
+
+Kind regards,
+${o.contact}
+${o.org}
+${o.phone}`}};
+let cur='Quote request';
+function renderEmails(){
+ document.getElementById('tabs').innerHTML=Object.keys(emails).map(k=>`<button type="button" data-tab="${esc(k)}" aria-pressed="${k===cur}">${esc(k)}</button>`).join('');
+ document.getElementById('emailBox').value=emails[cur]();
+}
+
+const finishItems=['Settle limit wording, excess and exclusions in writing','Pay the chosen policy','Check the certificate: your name, limit, period','Send the certificate to the venue','Decline the other quotes politely','Note what to change for your next event'];
+function renderFinish(){
+ document.getElementById('finish').innerHTML=finishItems.map((t,i)=>`<label class="chk" for="f${i}"><input type="checkbox" id="f${i}" data-t="f${i}"${S.done['f'+i]?' checked':''}>${esc(t)}</label>`).join('');
+}
+
+function all(){renderForms();renderTimeline();renderQuotes();renderEmails();renderFinish()}
+function soft(){renderTimeline();renderQuotes();renderEmails()}
+
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.g){S[t.dataset.g][t.dataset.k]=t.value;S.sample=false;save();renderTimeline();renderEmails();if(t.dataset.g==='venue')renderQuotes();document.getElementById('sampleNote').hidden=true}
+ else if(t.dataset.q!==undefined&&t.tagName==='INPUT'){S.quotes[t.dataset.q][t.dataset.f]=t.value;save();renderEmails()}
+ else if(t.id==='emailBox'){}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.c){S.clauses[t.dataset.c]=t.checked;save();soft()}
+ else if(t.dataset.t){S.done[t.dataset.t]=t.checked;save();renderTimeline();renderFinish()}
+ else if(t.dataset.q!==undefined){S.quotes[t.dataset.q][t.dataset.f]=t.value;save();renderQuotes()}
+ else if(t.dataset.g==='venue'&&t.tagName==='SELECT'){renderQuotes()}
+ else if(t.dataset.q!==undefined&&t.tagName==='INPUT'){renderQuotes()}
+});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.tab){cur=t.dataset.tab;renderEmails()}
+ else if(t.dataset.del!==undefined){S.quotes.splice(Number(t.dataset.del),1);save();renderQuotes()}
+ else if(t.id==='addQ'){S.quotes.push({n:'',p:'',l:S.venue.limit||'',b:'per occurrence',e:'',v:'',cross:'ask',waiver:'ask',noted:'ask'});save();renderQuotes();const ins=document.querySelectorAll('#qTable tbody tr:last-child input');if(ins[0])ins[0].focus()}
+ else if(t.id==='clearBtn'){S=blank();save();all()}
+ else if(t.id==='resetBtn'){S=ex();save();all()}
+ else if(t.id==='copyBtn'){const box=document.getElementById('emailBox'),m=document.getElementById('copyMsg');
+  Promise.resolve().then(()=>navigator.clipboard.writeText(box.value)).then(()=>{m.textContent='Copied. Paste it into your email.'}).catch(()=>{box.select();m.textContent='Select all the text and copy it yourself.'})}
+});
+all();
+}
+</script>
