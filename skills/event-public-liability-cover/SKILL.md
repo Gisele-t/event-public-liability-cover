@@ -46,6 +46,8 @@ Find every insurance and liability clause (often an insurance section, a schedul
 
 ## Step 2: approach several markets in parallel
 
+(First, check Step 2b: someone involved may already hold a policy that covers the show.)
+
 Send the same fact sheet and requirements to 3 or 4 at once. Each type behaves differently:
 
 | Market | Example | Speed | Notes |
@@ -59,6 +61,26 @@ Send the same fact sheet and requirements to 3 or 4 at once. Each type behaves d
 - Start **at least 10 weeks** before the CoC deadline. Brokers wait on underwriters.
 - Follow up every 5 business days with the date of your last email. Quote the reference number every time.
 - Ask each one up front: can you meet each venue clause, and how fast can you issue a CoC?
+
+## Step 2b: check whether someone else's policy can do the job
+
+Before buying your own, ask who already holds cover. The performers, the production company or a member body may have a policy. **The deciding question is who signs the venue contract.** The venue wants the hirer (the "Licensee") insured, so another party's policy only works if that party is the hirer, or the venue agrees in writing to accept it.
+
+**Performer membership master policies** (for example Duck for Cover, through Allianz) insure community performing groups as "approved and paid members" for a low annual fee. In the real case the performing group held one: $30M per occurrence for about $280 a year, against $1,085 to $6,345 for the presenter's own policy. It still couldn't replace the presenter's policy, for these reasons:
+
+| Check | What we found | Why it matters |
+|---|---|---|
+| Who is insured | The member group, not the presenter | If the presenter signs the venue contract, the presenter needs its own policy |
+| Currency | Certificate had expired two months before the show | Ask for the renewal certificate covering the event date |
+| Audience cap | Venue hire extension for the group's "own show" capped at 500 attendees | An 824-seat hall was outside it |
+| Activity | Listed as "Theatre Group" for a vocal group | A wrong activity can void a claim. Ask the group to correct it |
+| Performing name | Covers only the name on the certificate | If the act is billed under another name, it may not be covered |
+| Contractors | Covers the group's own performers, volunteers and crew, not hired sound, lighting or security | Those contractors need their own certificates |
+| Shared limits | Master policy, so the products aggregate is shared across all members | Less certain than a policy of your own |
+
+**When it works:** the performing group is the hirer, the show fits the policy's activity and audience cap, and the certificate is current. **When it doesn't:** a separate presenter or promoter signs the contract, or the show is bigger than the cap. Either way, collect the performers' current certificate. Your own insurer may require it (one quote excluded claims from performers unless the presenter held their $20M+ certificates).
+
+**Privacy:** member policy packs can include the group's payment form with full card details. Forward only the one-page certificate, never the whole pack.
 
 ## Step 3: online applications and referrals
 
